@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeachMate AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f0f4ff;
+  color: #202b45;
+}
+header {
+  background: #263b80;
+  color: white;
+  padding: 25px 18px;
+  border-radius: 18px;
+  text-align: center;
+}
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; }
+h2 { margin-top: 25px; }
+.card {
+  background: white;
+  padding: 18px;
+  margin: 14px 0;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #00000012;
+}
+.card h3 { margin-top: 0; }
+button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 10px;
+  background: #4059b5;
+  color: white;
+  font-size: 16px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #ccd3e5;
+  border-radius: 9px;
+  font-size: 16px;
+}
+#result {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 TeachMate AI</h1>
+<p>Your Intelligent Teaching Partner</p>
+<p>Welcome, Teacher!</p>
+</header>
+
+<h2>What can I help you create?</h2>
+
+<div class="card">
+<h3>📖 Lesson Plan</h3>
+<input id="class" placeholder="Class (e.g. Class 5)">
+<input id="subject" placeholder="Subject (e.g. Biology)">
+<input id="topic" placeholder="Topic (e.g. Photosynthesis)">
+<button onclick="generate('lesson')">Create Lesson Plan</button>
+</div>
+
+<div class="card">
+<h3>📝 Quiz Generator</h3>
+<input id="quizTopic" placeholder="Enter quiz topic">
+<button onclick="generate('quiz')">Generate Quiz</button>
+</div>
+
+<div class="card">
+<h3>📄 Worksheet Creator</h3>
+<input id="workTopic" placeholder="Enter worksheet topic">
+<button onclick="generate('worksheet')">Create Worksheet</button>
+</div>
+
+<div class="card">
+<h3>💡 Teaching Assistant</h3>
+<input id="explainTopic" placeholder="Enter difficult topic">
+<select id="language">
+<option>English</option>
+<option>Urdu</option>
+</select>
+<button onclick="generate('explain')">Explain Topic</button>
+</div>
+<div class="card">
+<h3>✅ Answer Evaluation</h3>
+
+<textarea id="expectedAnswer" placeholder="Enter correct / expected answer"></textarea>
+
+<textarea id="studentAnswer" placeholder="Enter student's answer"></textarea>
+
+<button onclick="generate('evaluate')">Evaluate Answer</button>
+</div>
+
+<div class="card">
+<h3>📌 Result</h3>
+<div id="result">Your generated material will appear here.</div>
+< onclick="do
+
+<button onclick="copyResult()">📋 Copy Result</button></div>
+
+<script>
+function generate(type) {
+    let result = "";
+ if(type === "lesson") {
+ let topic = document.getElementById("topic").value;
+ let subject = document.getElementById("subject").value;
+ let cls = document.getElementById("class").value;
+ if(!topic || !subject || !cls) {
+ result = "Please fill all lesson details.";
+ } else {
+ result = `LESSON PLAN\nClass: ${cls}\nSubject: ${subject}\nTopic: ${topic}\n\n1. Introduction\n2. Explain the topic\n3. Classroom activity\n4. Questions and revision`;
+ }
+ }
+
+
+
+if(type === "quiz") {
+ let topic = document.getElementById("quizTopic").value.trim();
+
+ if(!topic) {
+   result = "Please enter a topic.";
+ } else if(topic.toLowerCase().includes("digestive")) {
+   result = `TEACHMATE AI - SCIENCE QUIZ
+
+TOPIC: Human Digestive System
+
+MCQs
+
+Q1. Where does digestion begin?
+A. Mouth
+B. Stomach
+C. Small intestine
+D. Large intestine
+
+Q2. Which enzyme in saliva helps digest starch?
+A. Amylase
+B. Pepsin
+C. Lipase
+D. Trypsin
+
+Q3. Which tube carries food from mouth to stomach?
+A. Trachea
+B. Oesophagus
+C. Intestine
+D. Pancreas
+
+Q4. Where does most nutrient absorption occur?
+A. Stomach
+B. Mouth
+C. Small intestine
+D. Oesophagus
+
+Q5. Which organ produces bile?
+A. Liver
+B. Stomach
+C. Heart
+D. Kidney
+
+TRUE / FALSE
+
+Q6. The stomach contains acid that helps digestion.
+True / False
+
+Q7. Most nutrient absorption occurs in the large intestine.
+True / False
+
+ANSWER KEY
+
+MCQs:
+1. A
+2. A
+3. B
+4. C
+5. A
+
+TRUE / FALSE:
+6. True
+7. False`;
+ } else {
+   result = `TEACHMATE AI QUIZ
+
+TOPIC: ${topic}
+
+Demo quiz template.
+Topic-specific questions will be added as the AI service is developed.`;
+ }
+}
+
+
+
+if(type === "worksheet") {
+ let topic = document.getElementById("workTopic").value.trim();
+
+ if(!topic) {
+   result = "Please enter a worksheet topic.";
+ } else if(topic.toLowerCase().includes("digestive")) {
+   result = `TEACHMATE AI - WORKSHEET
+
+TOPIC: Human Digestive System
+
+SECTION 1: FILL IN THE BLANKS
+
+1. Digestion begins in the ______.
+2. Food passes through the ______ to reach the stomach.
+3. The liver produces ______.
+4. Most nutrients are absorbed in the ______ intestine.
+
+SECTION 2: MCQs
+
+5. Which organ stores food temporarily?
+A. Stomach
+B. Heart
+C. Kidney
+D. Lungs
+
+6. Which organ absorbs most nutrients?
+A. Large intestine
+B. Small intestine
+C. Oesophagus
+D. Mouth
+
+SECTION 3: TRUE / FALSE
+
+7. Saliva helps in digestion.
+8. The liver produces bile.
+
+SECTION 4: SHORT QUESTIONS
+
+9. What is digestion?
+10. Write two functions of the stomach.
+
+ANSWER KEY
+
+1. Mouth
+2. Oesophagus
+3. Bile
+4. Small
+5. A
+6. B
+7. True
+8. True
+
+9. Digestion is the process of breaking food into simpler substances.
+10. The stomach stores food and helps digest it.`;
+ } else {
+   result = `TEACHMATE AI - WORKSHEET
+
+TOPIC: ${topic}
+
+1. Define ${topic}.
+2. Write two important facts about ${topic}.
+3. Give one example.
+4. Write a short note about ${topic}.
+
+NOTE: General worksheet template.`;
+ }
+}
+
+if(type === "explain") {
+ let topic = document.getElementById("explainTopic").value.trim();
+ let lang = document.getElementById("language").value;
+
+ if(!topic) {
+   result = "Please enter a topic.";
+ }
+ else if(lang === "Urdu") {
+   result = `موضوع: ${topic}
+
+1. تعارف:
+آج ہم ${topic} کے بارے میں سیکھیں گے۔
+
+2. آسان وضاحت:
+${topic} ایک اہم موضوع ہے۔ اسے آسان الفاظ میں مرحلہ وار سمجھتے ہیں۔
+
+3. مثال:
+ہم اپنی روزمرہ زندگی میں بھی ${topic} سے متعلق مثالیں دیکھ سکتے ہیں۔
+
+4. دہرائی:
+آج کے اہم نکات دوبارہ یاد کریں۔
+
+5. سوال:
+${topic} کیا ہے؟ اس کے تین اہم نکات بتائیں۔`;
+ }
+ else {
+   result = `TOPIC: ${topic}
+
+1. INTRODUCTION:
+Today we will learn about ${topic}.
+
+2. SIMPLE EXPLANATION:
+Let's understand ${topic} in simple words, step by step.
+
+3. REAL-LIFE EXAMPLE:
+Think about how ${topic} connects to everyday life.
+
+4. QUICK REVISION:
+Review the important points.
+
+5. CHECK YOUR UNDERSTANDING:
+What are three important facts about ${topic}?`;
+ }
+}
+
+
+if(type === "evaluate") {
+    let expected = document.getElementById("expectedAnswer").value.trim();
+    let answer = document.getElementById("studentAnswer").value.trim();
+
+    if(!expected || !answer) {
+        result = "Please enter both the expected answer and student's answer.";
+    } else {
+
+        let stopWords = [
+            "the", "is", "a", "an", "and", "of", "to",
+            "in", "it", "are", "was", "for", "on", "with"
+        ];
+
+        let keywords = [
+            ...new Set(
+                expected.toLowerCase().match(/[a-z0-9]+/g) || []
+            )
+        ].filter(word => !stopWords.includes(word));
+
+        let studentWords = answer.toLowerCase();
+
+        let matched = keywords.filter(word =>
+            studentWords.includes(word)
+        );
+
+        let percentage = keywords.length
+            ? Math.round((matched.length / keywords.length) * 100)
+            : 0;
+
+        result = `TEACHMATE AI - ANSWER EVALUATION
+
+EXPECTED ANSWER:
+${expected}
+
+STUDENT'S ANSWER:
+${answer}
+
+EVALUATION REPORT:
+
+Total Keywords: ${keywords.length}
+Matched Keywords: ${matched.length}
+Keyword Match: ${percentage}%
+
+MATCHED KEYWORDS:
+${matched.join(", ") || "No matching keywords found."}
+
+FEEDBACK:
+${percentage >= 70
+    ? "Good effort! Many important keywords are included."
+    : percentage >= 40
+    ? "Fair attempt. Add more important points."
+    : "Keep practising. Review the topic and try again."}
+
+SUGGESTION:
+Add relevant facts and examples to improve the answer.
+
+NOTE:
+This is a basic keyword-matching demo, not a real AI understanding or grading system. Teacher review is required.`;
+    }
+}
+
+document.getElementById("result").textContent = result;
+}
+function copyResult() {
+    let content = document.getElementById("result").innerText;
+
+    if (!content || content === "Your generated material will appear here.") {
+        alert("Please generate something first!");
+        return;
+    }
+
+    let textArea = document.createElement("textarea");
+    textArea.value = content;
+    document.body.appendChild(textArea);
+    textArea.select();
+    document.execCommand("copy");
+    document.body.removeChild(textArea);
+
+    alert("Result copied successfully!");
+} 
+</script>
+
+</body>
+</html>
